@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+</head>
+<body>
+  <header><div class="shell"><a class="brand" href="{{ site.Home.RelPermalink }}">Go <span>×</span> Segurança <small>Caderno de estudos</small></a></div></header>
+  <div class="shell layout">
+    <aside aria-label="Navegação"><p class="label">CAPÍTULO 02</p><nav>
+      {{ with site.GetPage "/capitulo-2" }}<a href="{{ .RelPermalink }}">Visão geral</a>{{ range .Pages.ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+    </nav></aside>
+    <main>{{ block "main" . }}{{ end }}</main>
+  </div>
+  <footer><div class="shell">Caderno de estudos · Go &amp; Segurança Cibernética</div></footer>
+</body>
+</html>

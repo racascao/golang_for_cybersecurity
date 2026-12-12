@@ -1,0 +1,5 @@
+baseURL = 'http://localhost:1313/'
+defaultContentLanguage = 'pt-br'
+locale = 'pt-BR'
+title = 'Go e Segurança: Caderno de Estudos'
+enableRobotsTXT = true

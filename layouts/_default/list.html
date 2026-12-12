@@ -1,0 +1,1 @@
+{{ define "main" }}<article><div class="eyebrow">CADERNO DE ESTUDOS</div><h1>{{ .Title }}</h1>{{ .Content }}<div class="cards">{{ range .Pages.ByWeight }}<a class="card" href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong><span>{{ .Description }}</span><b>Explorar →</b></a>{{ end }}</div></article>{{ end }}
