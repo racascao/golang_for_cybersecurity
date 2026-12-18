@@ -23,13 +23,15 @@ Este repositório não concede autorização para testar qualquer sistema. A fin
 
 ## Conteúdo estudado
 
-A documentação começa pelo capítulo 2 do livro:
+A documentação acompanha os exemplos estudados a partir do capítulo 2 do livro:
 
 | Tema | Diretório | Conceitos |
 | --- | --- | --- |
 | Scanners TCP | `src/scanner_port/` | Conexões, goroutines, workers, canais e sincronização |
 | Servidores de eco e proxy TCP | `src/proxy/` | Leitura e escrita, buffers e encaminhamento bidirecional |
 | Execução de comandos | `src/netcat/command_execution/` | Processos, stdin, stdout, stderr e pipes |
+| Cliente InternetDB | `src/shodan/` | Requisições HTTP, JSON, cancelamento e tratamento de erros |
+| Metasploit RPC | `src/metasploit-minimal/` | MessagePack, autenticação, sessões RPC e Docker Compose |
 
 Cada página inclui o código completo, a explicação dos trechos importantes, instruções de teste e as limitações da implementação.
 
@@ -38,6 +40,10 @@ Cada página inclui o código completo, a explicação dos trechos importantes, 
 As ferramentas de desenvolvimento e os comandos do projeto são executados **dentro do devcontainer**. Abra o projeto nesse ambiente e use seus terminais para compilar, executar os exemplos e gerar a documentação.
 
 Os testes dos servidores de eco e do proxy usam as portas 20080 e 20081 no mesmo devcontainer. Inicie apenas uma versão do servidor de eco por vez. O exemplo de execução de comandos usa `127.0.0.1:20082` e deve permanecer restrito ao laboratório local.
+
+O cliente InternetDB consulta uma API externa para obter dados públicos já coletados sobre um IPv4, sem iniciar uma varredura direta. Sua documentação explica os limites dos resultados e como executar testes simulados locais sem rede externa.
+
+O devcontainer usa o `compose.yaml`, que também inicia o serviço Metasploit em uma rede de laboratório sem porta RPC publicada no host. Após essa mudança, recrie o devcontainer para que ele entre na rede. O exemplo usa credenciais exclusivamente didáticas e HTTP sem TLS; consulte a página do capítulo 3 antes de utilizá-lo fora desse laboratório.
 
 ## Documentação local
 
@@ -54,16 +60,6 @@ As páginas ficam em `content/`, o layout em `layouts/` e os estilos em `static/
 ## Versões dos exemplos
 
 Os exemplos considerados terminados são preservados junto da documentação que os explica. Para experimentar uma abordagem diferente, crie outro arquivo ou diretório e documente-o separadamente, mantendo o exemplo original como referência. As páginas incluem uma cópia completa do código correspondente para facilitar o estudo e a consulta histórica.
-
-## GitHub Pages
-
-O fluxo em `.github/workflows/hugo.yml` gera e publica o site após um push na branch `main`, ou manualmente pela aba Actions. Para ativá-lo:
-
-1. Crie ou conecte um repositório GitHub e envie os arquivos para a branch `main`.
-2. No repositório, abra **Settings → Pages** e escolha **GitHub Actions** como fonte.
-3. Execute o fluxo manualmente em **Actions**, ou faça um novo push para `main`.
-
-O fluxo recebe a URL de publicação do GitHub Pages, incluindo o nome do repositório quando necessário. Se a branch principal tiver outro nome, ajuste `branches` no arquivo do fluxo. A publicação depende das configurações e permissões do repositório.
 
 ## Referência
 

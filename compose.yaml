@@ -1,0 +1,39 @@
+services:
+  workspace:
+    # Preserva a imagem Go e as ferramentas já utilizadas no devcontainer.
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    volumes:
+      - .:/workspaces/cybersecurity:cached
+    command: sleep infinity
+    environment:
+      # O nome do serviço funciona como DNS dentro da rede do Compose.
+      MSFHOST: metasploit:55553
+      MSFUSER: msf
+      # Senha exclusivamente didática; pode ser sobrescrita antes da criação.
+      MSFPASS: ${MSF_LAB_PASSWORD:-somente-laboratorio}
+    networks:
+      - default
+      - laboratorio
+    depends_on:
+      - metasploit
+
+  metasploit:
+    # A imagem é a usada no Compose oficial do Metasploit Framework.
+    # Digest da imagem validada neste laboratório; atualizações são explícitas.
+    image: metasploitframework/metasploit-framework@sha256:bd360ec67043cfaad9c76d73da3871aa3e6c0b559001ca5ef35ead92df9bc95f
+    environment:
+      MSF_RPC_USER: msf
+      MSF_RPC_PASS: ${MSF_LAB_PASSWORD:-somente-laboratorio}
+    # Executa o MessagePack RPC em primeiro plano, sem banco de dados.
+    # -S desativa TLS apenas para este laboratório, pois o cliente usa HTTP.
+    command: ["./msfrpcd", "-a", "0.0.0.0", "-p", "55553", "-S", "-f", "-n"]
+    networks:
+      - laboratorio
+    # Não há ports: a API não é publicada em uma porta do host.
+
+networks:
+  # Comunicação restrita aos containers conectados a esta rede.
+  laboratorio:
+    internal: true

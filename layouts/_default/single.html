@@ -1,1 +1,1 @@
-{{ define "main" }}<article><div class="eyebrow">CAPÍTULO 02 · REDES TCP</div><h1>{{ .Title }}</h1><details class="page-toc"><summary>Nesta página</summary>{{ .TableOfContents }}</details>{{ .Content }}</article>{{ end }}
+{{ define "main" }}<article><div class="eyebrow">{{ .CurrentSection.Title | upper }}</div><h1>{{ .Title }}</h1><details class="page-toc"><summary>Nesta página</summary>{{ .TableOfContents }}</details>{{ .Content }}</article>{{ end }}

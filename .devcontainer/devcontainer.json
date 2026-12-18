@@ -1,18 +1,11 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/go .
 {
-	"name": "Go",
-	"build": {
-		"dockerfile": "Dockerfile"
-	},
+	"name": "Go e Metasploit",
+	// O serviço workspace é o container que o editor abre para desenvolvimento.
+	"dockerComposeFile": "../compose.yaml",
+	"service": "workspace",
+	"workspaceFolder": "/workspaces/cybersecurity",
+	"remoteUser": "vscode",
 	"postCreateCommand": "CGO_ENABLED=0 go install github.com/gohugoio/hugo@v0.169.0",
-	"forwardPorts": [1313]
-	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// Configure tool-specific properties.
-	// "customizations": {},
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
+	"forwardPorts": [1313],
+	"shutdownAction": "stopCompose"
 }
